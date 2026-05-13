@@ -1,0 +1,98 @@
+---
+---
+
+<!-- TODO: Replace REPLACE_ME with your actual Formspree form ID from https://formspree.io -->
+<form
+  id="contact-form"
+  action="https://formspree.io/f/REPLACE_ME"
+  method="POST"
+  class="space-y-5"
+>
+  <!-- Honeypot field for spam prevention -->
+  <input type="text" name="_gotcha" class="hidden" aria-hidden="true" tabindex="-1" autocomplete="off" />
+
+  <div class="grid sm:grid-cols-2 gap-5">
+    <div>
+      <label for="name" class="block text-sm font-medium text-[var(--color-text)] mb-1.5">
+        Name <span class="text-[var(--color-primary)]" aria-label="required">*</span>
+      </label>
+      <input
+        type="text"
+        id="name"
+        name="name"
+        required
+        autocomplete="name"
+        class="w-full px-4 py-2.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg)] text-[var(--color-text)] placeholder:text-[var(--color-muted)] focus:border-[var(--color-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/30 transition-colors"
+        placeholder="Your name"
+      />
+    </div>
+
+    <div>
+      <label for="email" class="block text-sm font-medium text-[var(--color-text)] mb-1.5">
+        Email <span class="text-[var(--color-primary)]" aria-label="required">*</span>
+      </label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        required
+        autocomplete="email"
+        class="w-full px-4 py-2.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg)] text-[var(--color-text)] placeholder:text-[var(--color-muted)] focus:border-[var(--color-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/30 transition-colors"
+        placeholder="you@example.com"
+      />
+    </div>
+  </div>
+
+  <div>
+    <label for="business" class="block text-sm font-medium text-[var(--color-text)] mb-1.5">
+      Business or project name <span class="text-[var(--color-muted)] font-normal">(optional)</span>
+    </label>
+    <input
+      type="text"
+      id="business"
+      name="business"
+      autocomplete="organization"
+      class="w-full px-4 py-2.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg)] text-[var(--color-text)] placeholder:text-[var(--color-muted)] focus:border-[var(--color-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/30 transition-colors"
+      placeholder="Acme Coffee Co."
+    />
+  </div>
+
+  <div>
+    <label for="message" class="block text-sm font-medium text-[var(--color-text)] mb-1.5">
+      Tell me about your project <span class="text-[var(--color-primary)]" aria-label="required">*</span>
+    </label>
+    <textarea
+      id="message"
+      name="message"
+      required
+      rows="5"
+      class="w-full px-4 py-2.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg)] text-[var(--color-text)] placeholder:text-[var(--color-muted)] focus:border-[var(--color-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/30 transition-colors resize-y"
+      placeholder="What kind of site are you looking for? What does your business do? Any features or timeline in mind?"
+    ></textarea>
+  </div>
+
+  <div>
+    <label for="availability" class="block text-sm font-medium text-[var(--color-text)] mb-1.5">
+      Preferred times to talk <span class="text-[var(--color-muted)] font-normal">(optional)</span>
+    </label>
+    <input
+      type="text"
+      id="availability"
+      name="availability"
+      class="w-full px-4 py-2.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg)] text-[var(--color-text)] placeholder:text-[var(--color-muted)] focus:border-[var(--color-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/30 transition-colors"
+      placeholder="e.g. weekday mornings, or anytime after 3pm ET"
+    />
+  </div>
+
+  <button
+    type="submit"
+    class="w-full sm:w-auto px-8 py-3 rounded-lg bg-[var(--color-primary)] text-white font-semibold hover:bg-[var(--color-primary-hover)] hover:-translate-y-px hover:shadow-md active:translate-y-0 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus-visible:ring-offset-2"
+  >
+    Send message
+  </button>
+
+  <p class="text-xs text-[var(--color-muted)]">
+    Fields marked with <span class="text-[var(--color-primary)]">*</span> are required.
+    Your information will only be used to respond to your inquiry.
+  </p>
+</form>

@@ -1,0 +1,66 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Button from '../components/Button.astro';
+
+// TODO: Replace with real project data
+const projects = [
+  {
+    title: 'Riverside Bakery',
+    summary: 'A warm, inviting site with online ordering and a custom cake request form. Increased online orders by making the menu browsable and the ordering process frictionless.',
+    tags: ['Small Business', 'E-commerce', 'Food & Beverage'],
+    color: '#D85F18',
+    href: '#',
+  },
+  {
+    title: 'Peak Fitness Studio',
+    summary: 'Class scheduling and membership sign-up, integrated with their existing booking system. Members can now view schedules and reserve spots without calling the front desk.',
+    tags: ['Booking', 'Fitness', 'Scheduling'],
+    color: '#5A3A22',
+    href: '#',
+  },
+  {
+    title: 'Greenleaf Landscaping',
+    summary: 'Lead-generation site with a project gallery and instant quote request form. The site now ranks for local search terms and generates consistent inbound inquiries.',
+    tags: ['Small Business', 'Lead Gen', 'Local SEO'],
+    color: '#2B7A3D',
+    href: '#',
+  },
+];
+---
+
+<Layout
+  title="Work — Orange Paw Web Services"
+  description="Portfolio of websites and web apps built for small businesses by Orange Paw Web Services."
+>
+  <!-- Page header -->
+  <section class="py-16 sm:py-20 px-4 bg-[var(--color-surface)]">
+    <div class="max-w-3xl mx-auto text-center">
+      <h1 class="fade-in-up text-4xl sm:text-5xl font-bold text-[var(--color-text)] mb-4">Work</h1>
+      <p class="fade-in-up text-lg text-[var(--color-muted)] leading-relaxed">
+        A selection of sites and apps built for real businesses. Each one is custom-designed for the client's specific goals.
+      </p>
+    </div>
+  </section>
+
+  <!-- Portfolio grid -->
+  <section class="py-12 sm:py-16 px-4">
+    <div class="max-w-6xl mx-auto">
+      {/* TODO: Replace placeholder cards with real projects */}
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {projects.map((p) => <ProjectCard {...p} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-16 sm:py-20 px-4 text-center">
+    <div class="max-w-xl mx-auto">
+      <h2 class="fade-in-up text-2xl sm:text-3xl font-bold text-[var(--color-text)] mb-4">Want to see more, or ready to start?</h2>
+      <p class="fade-in-up text-[var(--color-muted)] mb-8">
+        Schedule a consultation and we can talk through what you need — and what great results look like for your business.
+      </p>
+      <Button href="/contact#contact-form" variant="primary">Schedule a consultation</Button>
+    </div>
+  </section>
+</Layout>

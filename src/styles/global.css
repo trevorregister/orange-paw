@@ -1,0 +1,62 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+@theme {
+  --color-bg: #FFF7EC;
+  --color-surface: #FFFFFF;
+  --color-primary: #F2762E;
+  --color-primary-hover: #D85F18;
+  --color-accent: #FFD9B5;
+  --color-text: #2B1D14;
+  --color-muted: #6B5A4B;
+  --color-border: #EADBC8;
+
+  --font-sans: "Inter Variable", "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  html.dark {
+    --color-bg: #1A140F;
+    --color-surface: #241B14;
+    --color-primary: #FF8A3D;
+    --color-primary-hover: #FFA463;
+    --color-accent: #5A3A22;
+    --color-text: #F5ECDF;
+    --color-muted: #B8A797;
+    --color-border: #3A2C20;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  .fade-in-up {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .fade-in-up.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

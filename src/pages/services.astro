@@ -1,0 +1,137 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Button from '../components/Button.astro';
+
+const services = [
+  {
+    id: 'business-websites',
+    icon: '🌐',
+    title: 'Business Websites',
+    description: 'Your website is often the first impression a potential customer gets of your business. I build clean, professional sites that clearly communicate what you do, build trust, and make it easy for people to get in touch or take action.',
+    items: [
+      'Custom design tailored to your brand and industry',
+      'Mobile-friendly layout that looks great on any screen',
+      'Fast load times and basic SEO to help you show up in searches',
+      'Contact forms, location maps, and call-to-action sections',
+      "Easy-to-update content management (you won't need to call me for text changes)",
+    ],
+  },
+  {
+    id: 'ecommerce',
+    icon: '🛒',
+    title: 'E-commerce / Online Stores',
+    description: "Ready to sell online? I set up full-featured online stores that make buying from you simple and trustworthy. Whether you have five products or five hundred, I'll build a store that handles everything from browsing to checkout.",
+    items: [
+      'Product pages with photos, descriptions, and variants',
+      'Shopping cart and secure payment processing (Stripe, PayPal, etc.)',
+      'Shipping and tax configuration',
+      'Order notifications and basic inventory tracking',
+      'Discount codes and promotional tools',
+    ],
+  },
+  {
+    id: 'booking',
+    icon: '📅',
+    title: 'Booking & Scheduling Sites',
+    description: "If your business runs on appointments — whether you're a consultant, a salon, a fitness instructor, or anyone else — I can build a site that lets customers book directly without the back-and-forth.",
+    items: [
+      'Online booking form or calendar integration',
+      'Automated confirmation and reminder emails',
+      'Service menu and pricing pages',
+      'Staff or resource scheduling (for teams)',
+      'Payment collection at booking',
+    ],
+  },
+  {
+    id: 'web-apps',
+    icon: '⚙️',
+    title: 'Web Apps & Custom Tools',
+    description: "Sometimes you need something that doesn't exist yet — a custom dashboard, a client portal, an internal tool that fits exactly how your team works. I build these too, and I'm comfortable working with established companies on larger, longer-term projects.",
+    items: [
+      'Custom dashboards and reporting tools',
+      'Client-facing portals and login areas',
+      'API integrations with third-party services',
+      'Workflow automation and data processing',
+      'Ongoing development retainers available',
+    ],
+  },
+  {
+    id: 'hosting',
+    icon: '🔧',
+    title: 'Hosting & Ongoing Maintenance',
+    description: 'Launching your site is just the beginning. I can handle all the ongoing work — keeping software updated, monitoring for issues, and making small changes — so you can focus on running your business.',
+    items: [
+      'Managed hosting setup and configuration',
+      'Regular software and security updates',
+      'Performance and uptime monitoring',
+      'Content updates and minor changes',
+      'Monthly or annual maintenance plans available',
+    ],
+  },
+];
+---
+
+<Layout
+  title="Services — Orange Paw Web Services"
+  description="Web services for small businesses: business websites, e-commerce, booking sites, custom web apps, and ongoing maintenance."
+>
+  <!-- Page header -->
+  <section class="py-16 sm:py-20 px-4 bg-[var(--color-surface)]">
+    <div class="max-w-3xl mx-auto text-center">
+      <h1 class="fade-in-up text-4xl sm:text-5xl font-bold text-[var(--color-text)] mb-4">Services</h1>
+      <p class="fade-in-up text-lg text-[var(--color-muted)] leading-relaxed">
+        Everything you need to get online and grow — from your first website to a full custom application.
+      </p>
+    </div>
+  </section>
+
+  <!-- Service sections -->
+  <div class="max-w-4xl mx-auto px-4 py-12 sm:py-16 space-y-16">
+    {services.map((service, i) => (
+      <section id={service.id} class="fade-in-up scroll-mt-24">
+        <div class="flex items-start gap-4 mb-4">
+          <span class="text-4xl" aria-hidden="true">{service.icon}</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-[var(--color-text)] pt-1">{service.title}</h2>
+        </div>
+        <p class="text-[var(--color-muted)] leading-relaxed mb-5 text-base sm:text-lg">
+          {service.description}
+        </p>
+        <ul class="space-y-2">
+          {service.items.map((item) => (
+            <li class="flex items-start gap-2 text-[var(--color-muted)]">
+              <span class="text-[var(--color-primary)] mt-1 shrink-0 font-bold" aria-hidden="true">✓</span>
+              {item}
+            </li>
+          ))}
+        </ul>
+        {i < services.length - 1 && (
+          <hr class="mt-16 border-[var(--color-border)]" />
+        )}
+      </section>
+    ))}
+  </div>
+
+  <!-- Larger projects callout -->
+  <section class="py-12 px-4 bg-[var(--color-surface)]">
+    <div class="max-w-3xl mx-auto text-center">
+      <div class="inline-block px-6 py-8 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg)]">
+        <p class="text-[var(--color-text)] font-medium text-lg mb-2">Working on something bigger?</p>
+        <p class="text-[var(--color-muted)] mb-5">
+          I also take on custom development projects for established companies — get in touch to talk through what you need.
+        </p>
+        <Button href="/contact#contact-form" variant="secondary">Get in touch</Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-16 sm:py-20 px-4 text-center">
+    <div class="max-w-xl mx-auto">
+      <h2 class="fade-in-up text-3xl font-bold text-[var(--color-text)] mb-4">Not sure what you need?</h2>
+      <p class="fade-in-up text-[var(--color-muted)] mb-8 leading-relaxed">
+        That's what the consultation is for. Tell me about your business and your goals, and I'll recommend the best approach.
+      </p>
+      <Button href="/contact#contact-form" variant="primary">Schedule a consultation</Button>
+    </div>
+  </section>
+</Layout>

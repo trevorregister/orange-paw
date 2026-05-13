@@ -1,0 +1,103 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Button from '../components/Button.astro';
+
+const steps = [
+  {
+    number: '01',
+    title: 'Discovery',
+    description: 'We start with a conversation. I ask about your business, your customers, and what you want your website to do for you.',
+  },
+  {
+    number: '02',
+    title: 'Design & Build',
+    description: 'I design and build your site, sharing progress along the way. You review and give feedback before anything goes live.',
+  },
+  {
+    number: '03',
+    title: 'Launch',
+    description: "Once you're happy, we launch. I handle the technical details — domain setup, hosting, performance checks.",
+  },
+  {
+    number: '04',
+    title: 'Ongoing Support',
+    description: "After launch, I'm still here. Whether it's a quick question or a new feature, you're not on your own.",
+  },
+];
+---
+
+<Layout
+  title="About — Orange Paw Web Services"
+  description="Orange Paw Web Services builds websites and web applications for small businesses and custom projects. Learn about how we work."
+>
+  <!-- Page header -->
+  <section class="py-16 sm:py-20 px-4 bg-[var(--color-surface)]">
+    <div class="max-w-3xl mx-auto text-center">
+      <h1 class="fade-in-up text-4xl sm:text-5xl font-bold text-[var(--color-text)] mb-4">About</h1>
+      <p class="fade-in-up text-lg text-[var(--color-muted)] leading-relaxed">
+        Orange Paw Web Services builds websites and web applications for small businesses — and the occasional larger project.
+      </p>
+    </div>
+  </section>
+
+  <!-- What we do -->
+  <section class="py-14 px-4">
+    <div class="max-w-3xl mx-auto">
+      <h2 class="fade-in-up text-2xl sm:text-3xl font-bold text-[var(--color-text)] mb-5">What we do</h2>
+      <div class="fade-in-up space-y-4 text-[var(--color-muted)] leading-relaxed text-base sm:text-lg">
+        <p>
+          Small business owners shouldn't have to wrestle with complicated software or overpay for generic templates that don't quite fit. Orange Paw Web Services exists to give independent businesses the same quality of web presence that larger companies take for granted.
+        </p>
+        <p>
+          The focus is on outcomes, not technology. A good website brings in customers, saves you time answering basic questions, and makes your business look credible and trustworthy. That's the bar for everything built here.
+        </p>
+        <p>
+          For businesses with more complex needs — custom tools, integrations, larger-scale development — that work is welcome too. The same care for craft and clear communication applies regardless of project size.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Founder bio placeholder -->
+  <section class="py-10 px-4 bg-[var(--color-surface)]">
+    <div class="max-w-3xl mx-auto">
+      <div class="p-8 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg)]">
+        {/* TODO: Add founder bio and background */}
+        <p class="text-[var(--color-muted)] italic text-center">
+          Founder bio coming soon.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How we work -->
+  <section class="py-14 px-4">
+    <div class="max-w-3xl mx-auto">
+      <h2 class="fade-in-up text-2xl sm:text-3xl font-bold text-[var(--color-text)] mb-8">How we work</h2>
+      <div class="space-y-8">
+        {steps.map((step) => (
+          <div class="fade-in-up flex gap-5">
+            <div class="shrink-0 w-10 h-10 rounded-full bg-[var(--color-accent)] flex items-center justify-center">
+              <span class="text-sm font-bold text-[var(--color-primary)]">{step.number}</span>
+            </div>
+            <div>
+              <h3 class="font-semibold text-[var(--color-text)] mb-1">{step.title}</h3>
+              <p class="text-[var(--color-muted)] leading-relaxed">{step.description}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-16 sm:py-20 px-4 text-center bg-[var(--color-surface)]">
+    <div class="max-w-xl mx-auto">
+      <h2 class="fade-in-up text-2xl sm:text-3xl font-bold text-[var(--color-text)] mb-4">Let's work together</h2>
+      <p class="fade-in-up text-[var(--color-muted)] mb-8 leading-relaxed">
+        Whether you need a simple site or something more involved, the first step is a conversation.
+      </p>
+      <Button href="/contact#contact-form" variant="primary">Schedule a consultation</Button>
+    </div>
+  </section>
+</Layout>

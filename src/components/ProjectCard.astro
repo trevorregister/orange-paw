@@ -1,0 +1,43 @@
+---
+interface Props {
+  title: string;
+  summary: string;
+  tags: string[];
+  href?: string;
+  color?: string;
+}
+
+const { title, summary, tags, href = '#', color = '#F2762E' } = Astro.props;
+---
+
+<article class="fade-in-up group rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] overflow-hidden hover:border-[var(--color-primary)] hover:shadow-lg transition-all duration-200">
+  <!-- Placeholder image area -->
+  <div
+    class="h-44 flex items-center justify-center text-white font-semibold text-lg"
+    style={`background-color: ${color};`}
+    aria-hidden="true"
+  >
+    {title}
+  </div>
+
+  <div class="p-5">
+    <h3 class="font-semibold text-[var(--color-text)] mb-1">{title}</h3>
+    <p class="text-sm text-[var(--color-muted)] mb-3 leading-relaxed">{summary}</p>
+
+    <div class="flex flex-wrap gap-1.5 mb-4">
+      {tags.map((tag) => (
+        <span class="px-2 py-0.5 text-xs rounded-full bg-[var(--color-accent)] text-[var(--color-text)]">
+          {tag}
+        </span>
+      ))}
+    </div>
+
+    <a
+      href={href}
+      class="text-sm font-medium text-[var(--color-primary)] hover:text-[var(--color-primary-hover)] hover:underline inline-flex items-center gap-1 transition-colors"
+    >
+      View case study
+      <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</article>

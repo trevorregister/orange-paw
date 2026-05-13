@@ -1,0 +1,24 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  icon: string;
+  items: string[];
+}
+
+const { title, description, icon, items } = Astro.props;
+---
+
+<div class="fade-in-up p-6 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] hover:border-[var(--color-primary)] hover:shadow-lg transition-all duration-200">
+  <div class="text-3xl mb-3" aria-hidden="true">{icon}</div>
+  <h3 class="text-lg font-semibold text-[var(--color-text)] mb-2">{title}</h3>
+  <p class="text-sm text-[var(--color-muted)] mb-4 leading-relaxed">{description}</p>
+  <ul class="space-y-1">
+    {items.map((item) => (
+      <li class="flex items-start gap-2 text-sm text-[var(--color-muted)]">
+        <span class="text-[var(--color-primary)] mt-0.5 shrink-0" aria-hidden="true">✓</span>
+        {item}
+      </li>
+    ))}
+  </ul>
+</div>
